@@ -7,6 +7,12 @@
   --app-font-size-title: 36px;
   --app-font-size-subtitle: 20px;
   --app-font-size-body: 15px;
+
+  --app-color-1: #f4f7fb;
+  --app-color-2: #e3eaf2;
+  --app-color-3: #2f6fc9;
+  --app-color-4: #5a6f85;
+  --app-color-5: #1c2938;
 }
 
 @theme {
@@ -40,21 +46,21 @@
   --text-9xl: calc(var(--app-font-size-title) * 3.5556);
   --text-9xl--line-height: 1;
 
-  --color-surface: #f4f7fb;
-  --color-surface-raised: #e3eaf2;
-  --color-muted: #5a6f85;
-  --color-foreground: #1c2938;
-  --color-accent: #2f6fc9;
+  --color-surface: var(--app-color-1);
+  --color-surface-raised: var(--app-color-2);
+  --color-muted: var(--app-color-4);
+  --color-foreground: var(--app-color-5);
+  --color-accent: var(--app-color-3);
 }
 
 .dark {
   color-scheme: dark;
 
-  --color-surface: #111213;
-  --color-surface-raised: #1c1d20;
-  --color-accent: #4186f0;
-  --color-muted: #76a8e1;
-  --color-foreground: #bec6cf;
+  --color-surface: color-mix(in srgb, var(--app-color-5) 82%, black);
+  --color-surface-raised: color-mix(in srgb, var(--app-color-5) 92%, var(--app-color-2));
+  --color-accent: color-mix(in srgb, var(--app-color-3) 82%, white);
+  --color-muted: color-mix(in srgb, var(--app-color-4) 42%, var(--app-color-1));
+  --color-foreground: color-mix(in srgb, var(--app-color-1) 82%, white);
 }
 
 @layer base {
@@ -290,14 +296,10 @@
     z-index: 100;
     border-radius: 0.75rem;
     background: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-surface);
     padding: 0.65rem 1rem;
     font-weight: 600;
     transition: top 160ms ease;
-  }
-
-  .dark .skip-link {
-    color: #0b1220;
   }
 
   .skip-link:focus {

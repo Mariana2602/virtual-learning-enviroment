@@ -48,6 +48,43 @@
         }
       })();
     </script>
+    <script>
+      (function () {
+        try {
+          var palettesRaw = localStorage.getItem('sistemas-programas.colors.palettes');
+          var activeRaw = localStorage.getItem('sistemas-programas.colors.active');
+          var fallback = ['#F4F7FB', '#E3EAF2', '#2F6FC9', '#5A6F85', '#1C2938'];
+          var colors = fallback;
+
+          if (palettesRaw && activeRaw) {
+            var palettes = JSON.parse(palettesRaw);
+
+            if (Array.isArray(palettes)) {
+              var palette = palettes.filter(function (item) {
+                return item && item.id === activeRaw;
+              })[0];
+
+              if (palette && Array.isArray(palette.colors) && palette.colors.length === 5) {
+                var valid = palette.colors.every(function (color) {
+                  return typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color);
+                });
+
+                if (valid) {
+                  colors = palette.colors;
+                }
+              }
+            }
+          }
+
+          var root = document.documentElement;
+          colors.forEach(function (color, index) {
+            root.style.setProperty('--app-color-' + (index + 1), color);
+          });
+        } catch (error) {
+          void error;
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

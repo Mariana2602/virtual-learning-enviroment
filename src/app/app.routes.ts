@@ -34,8 +34,8 @@ export const routes: Routes = [
         path: 'colores',
         title: 'Colores | Sistemas de Programas',
         loadComponent: () =>
-          import('./features/dashboard/pages/colors-page/colors-page').then(
-            (module) => module.ColorsPage,
+          import('./features/dashboard/pages/color-settings/color-settings.component').then(
+            (module) => module.ColorSettingsComponent,
           ),
       },
     ],

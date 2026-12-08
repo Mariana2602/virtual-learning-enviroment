@@ -9,7 +9,7 @@ export const DASHBOARD_NAV_ITEMS = [
   },
   {
     label: 'Colores',
-    description: 'Paleta y tokens semánticos',
+    description: 'Constructor de paletas de 5 colores',
     route: '/dashboard/colores',
     icon: 'palette',
   },

@@ -7,6 +7,7 @@ import {
 import { provideClientHydration } from '@angular/platform-browser';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
+import { ThemeColorService } from './services/theme-color.service';
 import { TypographyService } from './services/typography.service';
 
 export const appConfig: ApplicationConfig = {
@@ -14,6 +15,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideAppInitializer(() => {
       inject(TypographyService).initialize();
+      inject(ThemeColorService).initialize();
     }),
     provideRouter(
       routes,
