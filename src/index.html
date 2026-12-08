@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sistemas de Programas | Ingeniería en Computación</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Programa de Sistemas de Programas de Ingeniería en Computación: arquitectura de software, algoritmos, bases de datos y proyectos reales."
+    />
+    <meta name="theme-color" content="#F4F7FB" />
+    <link id="app-favicon" rel="icon" type="image/x-icon" href="lightBranch2.ico" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('sistemas-programas.theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#111213');
+            document.getElementById('app-favicon').setAttribute('href', 'darkBranch2.ico');
+          }
+        } catch (error) {
+          void error;
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

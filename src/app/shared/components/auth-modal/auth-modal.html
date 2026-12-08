@@ -1,0 +1,167 @@
+@if (dialog.isOpen()) {
+  <div
+    class="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto p-4 py-8 sm:p-6"
+    role="presentation"
+    (click)="onBackdropClick($event)"
+  >
+    <div class="absolute inset-0 bg-slate-950/50 backdrop-blur-md"></div>
+
+    <div
+      class="glass-strong relative w-full max-w-md rounded-[1.75rem] p-6 shadow-2xl shadow-black/15 dark:shadow-surface/70 sm:p-8"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="login-title"
+      aria-describedby="login-description"
+    >
+      <button
+        type="button"
+        class="absolute right-4 top-4 flex size-9 items-center justify-center rounded-full border border-muted/15 text-muted transition-colors hover:border-accent/40 hover:text-foreground"
+        aria-label="Cerrar inicio de sesión"
+        (click)="close()"
+      >
+        <app-icon name="x" [size]="16" />
+      </button>
+
+      <div class="flex flex-col items-start">
+        <app-logo [compact]="true" />
+        <h2
+          id="login-title"
+          class="mt-5 font-display text-2xl font-semibold tracking-tight text-foreground"
+        >
+          Iniciar sesión
+        </h2>
+        <p id="login-description" class="mt-2 text-sm leading-relaxed text-muted">
+          Accedé al panel del programa con tus credenciales institucionales.
+        </p>
+      </div>
+
+      <form class="mt-7 space-y-5" (submit)="onSubmit($event)" novalidate>
+        <div>
+          <label for="login-email" class="mb-2 block text-sm font-medium text-foreground">
+            Correo electrónico
+          </label>
+          <div class="relative">
+            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
+              <app-icon name="mail" [size]="18" />
+            </span>
+            <input
+              id="login-email"
+              type="email"
+              inputmode="email"
+              autocomplete="username"
+              autofocus
+              placeholder="tu-correo@institucion.edu"
+              class="w-full rounded-xl border bg-surface/55 py-3 pl-11 pr-4 text-sm text-foreground placeholder:text-muted/50 transition-colors focus:outline-none"
+              [class.border-muted/20]="!emailError()"
+              [class.border-accent]="!!emailError()"
+              [value]="email()"
+              [attr.aria-invalid]="emailError() ? 'true' : null"
+              [attr.aria-describedby]="emailError() ? 'login-email-error' : null"
+              (input)="onEmailInput($event)"
+            />
+          </div>
+          @if (emailError()) {
+            <p
+              id="login-email-error"
+              class="mt-2 flex items-center gap-1.5 text-xs text-foreground"
+            >
+              <app-icon name="alert" [size]="13" />
+              {{ emailError() }}
+            </p>
+          }
+        </div>
+
+        <div>
+          <label for="login-password" class="mb-2 block text-sm font-medium text-foreground">
+            Contraseña
+          </label>
+          <div class="relative">
+            <span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted">
+              <app-icon name="lock" [size]="18" />
+            </span>
+            <input
+              id="login-password"
+              [type]="showPassword() ? 'text' : 'password'"
+              autocomplete="current-password"
+              placeholder="Mínimo 8 caracteres"
+              class="w-full rounded-xl border bg-surface/55 py-3 pl-11 pr-12 text-sm text-foreground placeholder:text-muted/50 transition-colors focus:outline-none"
+              [class.border-muted/20]="!passwordError()"
+              [class.border-accent]="!!passwordError()"
+              [value]="password()"
+              [attr.aria-invalid]="passwordError() ? 'true' : null"
+              [attr.aria-describedby]="passwordError() ? 'login-password-error' : null"
+              (input)="onPasswordInput($event)"
+            />
+            <button
+              type="button"
+              class="absolute right-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:text-foreground"
+              [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              (click)="togglePassword()"
+            >
+              <app-icon [name]="showPassword() ? 'eye-off' : 'eye'" [size]="18" />
+            </button>
+          </div>
+          @if (passwordError()) {
+            <p
+              id="login-password-error"
+              class="mt-2 flex items-center gap-1.5 text-xs text-foreground"
+            >
+              <app-icon name="alert" [size]="13" />
+              {{ passwordError() }}
+            </p>
+          }
+        </div>
+
+        @if (serverError()) {
+          <div
+            class="flex items-start gap-2 rounded-xl border border-accent/40 bg-accent/10 px-3.5 py-3 text-xs leading-relaxed text-foreground"
+            role="alert"
+            aria-live="polite"
+          >
+            <app-icon name="alert" [size]="15" class="mt-0.5" />
+            <span>{{ serverError() }}</span>
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-surface shadow-lg shadow-accent/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+          [disabled]="isSubmitting()"
+          [attr.aria-busy]="isSubmitting()"
+        >
+          @if (isSubmitting()) {
+            <span
+              class="size-4 animate-spin rounded-full border-2 border-surface/30 border-t-surface"
+              aria-hidden="true"
+            ></span>
+            Verificando...
+          } @else {
+            Ingresar al panel
+            <app-icon name="arrow-right" [size]="16" />
+          }
+        </button>
+      </form>
+
+      <div class="mt-6 rounded-2xl border border-muted/15 bg-surface/45 p-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted">
+              Credenciales demo
+            </p>
+            <p class="mt-2 font-mono text-xs leading-relaxed text-foreground">
+              {{ demoCredentials.email }}<br />
+              {{ demoCredentials.password }}
+            </p>
+          </div>
+          <button
+            type="button"
+            class="shrink-0 rounded-lg border border-accent/25 bg-accent/10 px-2.5 py-1.5 text-[0.7rem] font-semibold text-accent transition-colors hover:bg-accent/20"
+            (click)="useDemoCredentials()"
+          >
+            Autocompletar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

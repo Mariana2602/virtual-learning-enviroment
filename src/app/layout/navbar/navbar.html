@@ -1,0 +1,91 @@
+<header class="fixed inset-x-0 top-0 z-50">
+  <div class="section-shell">
+    <nav
+      class="glass mt-3 flex items-center justify-between gap-4 rounded-2xl px-4 py-2.5 shadow-xl shadow-black/5 dark:shadow-surface/40 lg:mt-4 lg:px-5 lg:py-3"
+      aria-label="Navegación principal"
+    >
+      <a
+        href="#inicio"
+        class="rounded-xl transition-opacity hover:opacity-90"
+        aria-label="Sistemas de Programas, ir al inicio"
+        (click)="closeMenu()"
+      >
+        <app-logo />
+      </a>
+
+      <div class="hidden items-center gap-1 lg:flex">
+        @for (link of navigation; track link.id) {
+          <a
+            [href]="link.href"
+            [class]="navLinkClass(link.id)"
+            [attr.aria-current]="isActive(link.id) ? 'page' : null"
+            (click)="closeMenu()"
+          >
+            {{ link.label }}
+          </a>
+        }
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          class="flex size-10 items-center justify-center rounded-xl border border-muted/20 text-muted transition-colors hover:border-accent/40 hover:bg-surface-raised/50 hover:text-foreground"
+          [attr.aria-label]="isDark() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+          [attr.title]="isDark() ? 'Modo claro' : 'Modo oscuro'"
+          (click)="toggleTheme()"
+        >
+          <app-icon [name]="isDark() ? 'sun' : 'moon'" [size]="19" />
+        </button>
+
+        <button
+          type="button"
+          class="hidden items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-surface shadow-lg shadow-accent/20 transition hover:brightness-110 sm:inline-flex"
+          (click)="openLogin()"
+        >
+          Iniciar sesión
+          <app-icon name="arrow-right" [size]="15" />
+        </button>
+
+        <button
+          type="button"
+          class="flex size-10 items-center justify-center rounded-xl border border-muted/20 text-foreground transition-colors hover:border-accent/40 hover:bg-surface-raised/50 lg:hidden"
+          [attr.aria-expanded]="isMenuOpen()"
+          [attr.aria-label]="isMenuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+          aria-controls="mobile-menu"
+          (click)="toggleMenu()"
+        >
+          <app-icon [name]="isMenuOpen() ? 'x' : 'menu'" [size]="20" />
+        </button>
+      </div>
+    </nav>
+
+    @if (isMenuOpen()) {
+      <div
+        id="mobile-menu"
+        class="glass-strong mt-2 rounded-2xl p-3 shadow-xl shadow-black/5 dark:shadow-surface/40 lg:hidden"
+      >
+        <div class="flex flex-col gap-1">
+          @for (link of navigation; track link.id) {
+            <a
+              [href]="link.href"
+              [class]="navLinkClass(link.id)"
+              [attr.aria-current]="isActive(link.id) ? 'page' : null"
+              (click)="closeMenu()"
+            >
+              {{ link.label }}
+            </a>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-surface transition hover:brightness-110"
+          (click)="openLogin()"
+        >
+          Iniciar sesión
+          <app-icon name="arrow-right" [size]="15" />
+        </button>
+      </div>
+    }
+  </div>
+</header>

@@ -1,0 +1,195 @@
+<section id="inicio" class="relative overflow-hidden pb-20 pt-32 sm:pt-36 lg:pb-28 lg:pt-40">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="grid-overlay absolute inset-0"></div>
+    <div class="aurora-blob left-[-12%] top-[-10%] size-[30rem] bg-accent/30"></div>
+    <div
+      class="aurora-blob right-[-14%] top-[18%] size-[26rem] bg-surface-raised/70"
+      style="animation-delay: -6s"
+    ></div>
+    <div
+      class="aurora-blob bottom-[-20%] left-[35%] size-[24rem] bg-muted/25"
+      style="animation-delay: -11s"
+    ></div>
+    <div
+      class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"
+    ></div>
+  </div>
+
+  <div class="section-shell relative">
+    <div class="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 xl:gap-16">
+      <div class="min-w-0">
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-muted/25 bg-surface-raised/30 px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-muted"
+        >
+          <span class="size-2 rounded-full bg-muted"></span>
+          Ciclo 2026 · Inscripciones cerradas
+        </span>
+
+        <h1
+          class="mt-6 font-display text-4xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[3.55rem]"
+        >
+          Del problema al sistema,<br />
+          con
+          <span class="text-gradient">criterio de ingeniería</span>.
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+          <span class="font-semibold text-foreground">Sistemas de Programas</span> integra
+          arquitectura, algoritmos y bases de datos en una sola experiencia: aprender construyendo
+          software que funciona, se mantiene y se explica.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="#servicios"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-sm font-semibold text-surface shadow-xl shadow-accent/20 transition hover:brightness-110"
+          >
+            Explorar el programa
+            <app-icon name="arrow-right" [size]="17" />
+          </a>
+          <a
+            href="#portafolio"
+            class="glass inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-accent/40 hover:bg-surface-raised/50"
+          >
+            Ver proyectos
+            <app-icon name="external-link" [size]="16" />
+          </a>
+        </div>
+
+        <dl class="mt-10 grid max-w-md grid-cols-2 gap-3">
+          @for (stat of stats(); track stat.id) {
+            <div class="rounded-2xl border border-muted/10 bg-surface-raised/20 px-3.5 py-3">
+              <dt
+                class="flex items-center gap-1.5 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-muted"
+              >
+                <app-icon [name]="stat.icon" [size]="13" class="text-accent" />
+                {{ stat.label }}
+              </dt>
+              <dd class="mt-1.5 font-display text-2xl font-semibold text-foreground">
+                {{ stat.value }}
+              </dd>
+            </div>
+          }
+        </dl>
+      </div>
+
+      <div class="relative mx-auto w-full min-w-0 max-w-xl lg:max-w-none">
+        <div
+          class="absolute -inset-5 rounded-[2.25rem] bg-gradient-to-br from-accent/25 via-transparent to-muted/15 blur-2xl"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="glass-strong relative min-w-0 overflow-hidden rounded-3xl shadow-2xl shadow-black/10 dark:shadow-surface/60"
+        >
+          <div class="flex items-center justify-between border-b border-muted/10 px-4 py-3">
+            <div class="flex items-center gap-1.5" aria-hidden="true">
+              <span class="size-2.5 rounded-full bg-muted/40"></span>
+              <span class="size-2.5 rounded-full bg-accent/50"></span>
+              <span class="size-2.5 rounded-full bg-foreground/30"></span>
+            </div>
+            <span class="font-mono text-[0.68rem] tracking-wide text-muted">
+              {{ activeTab() }}.ts
+            </span>
+            <app-icon name="terminal" [size]="15" class="text-muted" />
+          </div>
+
+          <div
+            class="flex gap-1 overflow-x-auto border-b border-muted/10 px-3 py-2"
+            role="tablist"
+            aria-label="Módulos destacados"
+          >
+            @for (module of modules(); track module.id; let index = $index) {
+              <button
+                type="button"
+                role="tab"
+                [id]="'hero-tab-' + module.id"
+                [attr.aria-selected]="activeTab() === module.id"
+                aria-controls="hero-code-panel"
+                [attr.tabindex]="activeTab() === module.id ? 0 : -1"
+                [class]="tabClass(module.id)"
+                (click)="selectTab(module.id)"
+                (keydown)="onTabKeydown($event, index)"
+              >
+                {{ module.label }}
+              </button>
+            }
+          </div>
+
+          @if (activeModule(); as module) {
+            <div
+              id="hero-code-panel"
+              role="tabpanel"
+              [attr.aria-labelledby]="'hero-tab-' + module.id"
+              class="min-h-[20rem]"
+            >
+              <div class="flex items-center justify-between gap-3 px-4 pt-4">
+                <span class="text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-muted">
+                  {{ module.eyebrow }}
+                </span>
+                <span
+                  class="inline-flex items-center gap-1 rounded-full border border-accent/20 bg-accent/10 px-2 py-0.5 font-mono text-[0.62rem] text-accent"
+                >
+                  <span class="size-1.5 rounded-full bg-accent"></span>
+                  compilado
+                </span>
+              </div>
+
+              <div class="min-w-0 overflow-x-auto px-4 py-4 font-mono text-[0.73rem] leading-6">
+                @for (line of module.code; track $index) {
+                  <div class="flex gap-3">
+                    <span class="w-5 shrink-0 select-none text-right text-muted/30">
+                      {{ lineNumber($index) }}
+                    </span>
+                    <code class="whitespace-pre">
+                      @for (token of line.tokens; track $index) {
+                        <span [class]="tokenClass(token.tone)">{{ token.text }}</span>
+                      }
+                      @if ($last) {
+                        <span
+                          class="animate-caret inline-block h-3.5 w-[2px] translate-y-0.5 bg-accent"
+                          aria-hidden="true"
+                        ></span>
+                      }
+                    </code>
+                  </div>
+                }
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 border-t border-muted/10 px-4 py-3">
+                @for (highlight of module.highlights; track highlight) {
+                  <span
+                    class="inline-flex items-center gap-1 rounded-full border border-muted/15 bg-surface/40 px-2.5 py-1 text-[0.66rem] font-medium text-muted"
+                  >
+                    <app-icon name="check" [size]="11" class="text-accent" />
+                    {{ highlight }}
+                  </span>
+                }
+              </div>
+            </div>
+          }
+
+          <div
+            class="flex items-center justify-between gap-3 border-t border-muted/10 bg-surface/35 px-4 py-2.5 font-mono text-[0.64rem] text-muted"
+          >
+            <span>TypeScript · modo estricto</span>
+            <span class="flex items-center gap-1.5">
+              <span class="size-1.5 rounded-full bg-accent"></span>
+              0 errores
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+          @for (tech of showreel; track tech) {
+            <span
+              class="rounded-full border border-muted/15 bg-surface-raised/20 px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.12em] text-muted"
+            >
+              {{ tech }}
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

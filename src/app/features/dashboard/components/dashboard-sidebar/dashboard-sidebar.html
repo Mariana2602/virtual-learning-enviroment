@@ -1,0 +1,76 @@
+@if (open()) {
+  <button
+    type="button"
+    class="fixed inset-0 z-40 cursor-default bg-slate-950/45 backdrop-blur-sm lg:hidden"
+    aria-label="Cerrar menú lateral"
+    (click)="close.emit()"
+  ></button>
+}
+
+<aside
+  class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-muted/10 bg-surface/95 backdrop-blur-xl transition-transform duration-300 lg:sticky lg:inset-y-auto lg:left-auto lg:top-0 lg:z-0 lg:h-dvh lg:translate-x-0"
+  [class.-translate-x-full]="!open()"
+  aria-label="Navegación del panel"
+>
+  <div class="flex h-20 shrink-0 items-center justify-between border-b border-muted/10 px-5">
+    <a routerLink="/dashboard" aria-label="Ir al panel" (click)="close.emit()">
+      <app-logo />
+    </a>
+    <button
+      type="button"
+      class="inline-flex size-9 items-center justify-center rounded-xl border border-muted/20 text-muted transition-colors hover:border-accent/40 hover:text-foreground lg:hidden"
+      aria-label="Cerrar menú lateral"
+      (click)="close.emit()"
+    >
+      <app-icon name="x" [size]="18" />
+    </button>
+  </div>
+
+  <div class="flex-1 overflow-y-auto px-4 py-6">
+    <p class="px-3 text-[0.64rem] font-semibold uppercase tracking-[0.2em] text-muted/70">
+      Sistema de diseño
+    </p>
+
+    <nav class="mt-3 space-y-1.5" aria-label="Secciones del panel">
+      @for (item of navItems; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="is-active"
+          class="dashboard-nav-link group flex items-center gap-3 rounded-2xl border border-transparent px-3 py-3 text-sm font-medium text-muted transition-colors hover:bg-surface-raised/40 hover:text-foreground"
+          (click)="close.emit()"
+        >
+          <span
+            class="dashboard-nav-icon flex size-9 shrink-0 items-center justify-center rounded-xl border border-muted/15 bg-surface-raised/30 text-muted transition-colors"
+          >
+            <app-icon [name]="item.icon" [size]="18" />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block">{{ item.label }}</span>
+            <span class="mt-0.5 block text-[0.68rem] font-normal text-muted/70">
+              {{ item.description }}
+            </span>
+          </span>
+          <app-icon
+            name="arrow-right"
+            [size]="14"
+            class="opacity-0 transition-opacity group-hover:opacity-60"
+          />
+        </a>
+      }
+    </nav>
+  </div>
+
+  <div class="border-t border-muted/10 p-4">
+    <a
+      routerLink="/"
+      class="flex items-center justify-between gap-2 rounded-xl border border-muted/15 px-3 py-2.5 text-xs font-semibold text-muted transition-colors hover:border-accent/30 hover:text-foreground"
+    >
+      <span class="inline-flex items-center gap-2">
+        <app-icon name="home" [size]="15" />
+        Volver al sitio
+      </span>
+      <app-icon name="external-link" [size]="14" />
+    </a>
+    <p class="mt-3 px-1 text-[0.64rem] text-muted/60">Ciclo 2026 · Sistemas de Programas</p>
+  </div>
+</aside>

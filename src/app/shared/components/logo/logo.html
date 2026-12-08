@@ -1,0 +1,50 @@
+@if (full()) {
+  <img
+    src="lightBranch.png"
+    [alt]="brand.name"
+    class="h-20 w-auto dark:hidden sm:h-24"
+    width="669"
+    height="335"
+  />
+  <img
+    src="darkBranch.png"
+    [alt]="brand.name"
+    class="hidden h-20 w-auto dark:block sm:h-24"
+    width="659"
+    height="336"
+  />
+} @else {
+  <span class="flex items-center gap-3">
+    <span
+      class="relative flex size-10 items-center justify-center overflow-hidden rounded-xl border border-accent/30 bg-gradient-to-br from-accent/15 via-surface-raised to-surface shadow-lg shadow-accent/10"
+    >
+      <img
+        src="lightBranch2.png"
+        alt=""
+        aria-hidden="true"
+        class="relative size-9 object-contain dark:hidden"
+        width="338"
+        height="325"
+      />
+      <img
+        src="darkBranch2.png"
+        alt=""
+        aria-hidden="true"
+        class="relative hidden size-9 object-contain dark:block"
+        width="357"
+        height="331"
+      />
+    </span>
+
+    @if (!compact()) {
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-base font-semibold tracking-tight text-foreground">
+          {{ brand.name }}
+        </span>
+        <span class="mt-1 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-muted">
+          {{ brand.program }}
+        </span>
+      </span>
+    }
+  </span>
+}

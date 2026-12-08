@@ -1,0 +1,127 @@
+<section id="portafolio" class="relative py-20 lg:py-28">
+  <div class="section-shell">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <app-section-heading
+        eyebrow="Portafolio"
+        title="Proyectos creados dentro del programa"
+        description="Casos de estudio desarrollados por estudiantes y acompañados por el docente. Cada entrega combina decisiones de arquitectura, implementación y presentación."
+      />
+
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos por categoría">
+        @for (filter of filters; track filter.id) {
+          <button
+            type="button"
+            [class]="filterClass(filter.id)"
+            [attr.aria-pressed]="activeFilter() === filter.id"
+            (click)="selectFilter(filter.id)"
+          >
+            {{ filter.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+      @for (project of filteredProjects(); track project.id) {
+        <div appReveal class="h-full">
+          <app-project-card [project]="project" (selected)="openProject($event)" />
+        </div>
+      } @empty {
+        <div
+          class="col-span-full rounded-3xl border border-dashed border-muted/20 bg-surface-raised/10 p-10 text-center"
+        >
+          <p class="text-sm text-muted">Todavía no hay proyectos en esta categoría.</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  @if (selectedProject(); as project) {
+    <div
+      class="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto p-4 py-8 sm:p-6"
+      role="presentation"
+      (click)="onBackdropClick($event)"
+    >
+      <div class="absolute inset-0 bg-slate-950/55 backdrop-blur-md"></div>
+
+      <div
+        class="glass-strong relative w-full max-w-2xl overflow-hidden rounded-[1.75rem] shadow-2xl shadow-black/15 dark:shadow-surface/70"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-dialog-title"
+      >
+        <div
+          class="relative flex h-40 items-center justify-center sm:h-48"
+          [style.background]="project.cover"
+        >
+          <span class="absolute inset-0 pattern-grid pattern-grid-lg"></span>
+          <span
+            class="relative flex size-20 items-center justify-center rounded-3xl border border-foreground/20 bg-surface/40 font-display text-2xl font-semibold tracking-wider text-foreground backdrop-blur-md"
+          >
+            {{ project.initials }}
+          </span>
+
+          <button
+            type="button"
+            class="absolute right-4 top-4 flex size-9 items-center justify-center rounded-full border border-foreground/20 bg-surface/40 text-foreground backdrop-blur-md transition-colors hover:bg-surface/70"
+            aria-label="Cerrar detalle del proyecto"
+            (click)="closeProject()"
+          >
+            <app-icon name="x" [size]="16" />
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 text-accent"
+            >
+              <app-icon name="code" [size]="12" />
+              {{ project.categoryLabel }}
+            </span>
+            <span class="font-mono">{{ project.year }}</span>
+          </div>
+
+          <h3
+            id="project-dialog-title"
+            class="mt-4 font-display text-2xl font-semibold tracking-tight text-foreground"
+          >
+            {{ project.title }}
+          </h3>
+          <p class="mt-2 text-sm font-medium text-muted">{{ project.summary }}</p>
+          <p class="mt-4 text-sm leading-relaxed text-muted">{{ project.description }}</p>
+
+          <div class="mt-5 flex flex-wrap gap-1.5">
+            @for (topic of project.topics; track topic) {
+              <span
+                class="rounded-full border border-muted/15 bg-surface/40 px-2.5 py-1 text-[0.68rem] font-medium text-muted"
+              >
+                {{ topic }}
+              </span>
+            }
+          </div>
+
+          <div
+            class="mt-7 flex flex-col gap-2 border-t border-muted/10 pt-5 sm:flex-row sm:justify-end"
+          >
+            <button
+              type="button"
+              class="rounded-xl border border-muted/20 px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface-raised/40"
+              (click)="closeProject()"
+            >
+              Cerrar
+            </button>
+            <a
+              href="#contacto"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-surface transition hover:brightness-110"
+              (click)="closeProject()"
+            >
+              Consultar por este proyecto
+              <app-icon name="arrow-right" [size]="15" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,86 @@
+<section id="servicios" class="relative border-y border-muted/10 py-20 lg:py-28">
+  <div class="pointer-events-none absolute inset-0 accent-glow-top" aria-hidden="true"></div>
+
+  <div class="section-shell relative">
+    <app-section-heading
+      align="center"
+      eyebrow="Servicios del programa"
+      title="Capacidades que se convierten en herramientas"
+      description="Cada servicio es una línea de trabajo con entregables concretos, revisión técnica y aplicación directa en el proyecto integrador."
+    />
+
+    <div class="mt-12 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+      @for (service of services(); track service.id) {
+        <article appReveal [class]="cardClass(service.featured)">
+          <span
+            class="absolute -right-10 -top-10 size-32 rounded-full bg-accent/10 blur-2xl transition-opacity group-hover:opacity-100"
+            aria-hidden="true"
+          ></span>
+
+          <div class="flex items-start justify-between gap-3">
+            <div
+              class="flex size-12 items-center justify-center rounded-2xl border border-accent/25 bg-accent/10 text-accent"
+            >
+              <app-icon [name]="service.icon" [size]="23" />
+            </div>
+
+            @if (service.featured) {
+              <span
+                class="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-accent"
+              >
+                Núcleo
+              </span>
+            }
+          </div>
+
+          <h3 class="mt-5 font-display text-lg font-semibold text-foreground">
+            {{ service.title }}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{{ service.description }}</p>
+
+          <ul class="mt-5 space-y-2 border-t border-muted/10 pt-4">
+            @for (topic of service.topics; track topic) {
+              <li class="flex items-center gap-2 text-sm text-muted">
+                <span
+                  class="flex size-4 items-center justify-center rounded-full bg-accent/10 text-accent"
+                >
+                  <app-icon name="check" [size]="10" />
+                </span>
+                {{ topic }}
+              </li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+
+    <div
+      appReveal
+      class="mt-6 flex flex-col items-start justify-between gap-5 rounded-3xl border border-accent/25 bg-gradient-to-r from-accent/15 via-surface-raised/30 to-surface-raised/10 p-6 sm:flex-row sm:items-center sm:p-8"
+    >
+      <div class="flex items-start gap-4">
+        <span
+          class="hidden size-12 shrink-0 items-center justify-center rounded-2xl border border-accent/30 bg-accent/10 text-accent sm:flex"
+        >
+          <app-icon name="sparkles" [size]="22" />
+        </span>
+        <div>
+          <h3 class="font-display text-lg font-semibold text-foreground">
+            ¿Te interesa el próximo ciclo?
+          </h3>
+          <p class="mt-1 max-w-xl text-sm leading-relaxed text-muted">
+            Las inscripciones están cerradas. Escribinos para recibir novedades y conocer las fechas
+            de la próxima apertura.
+          </p>
+        </div>
+      </div>
+      <a
+        href="#contacto"
+        class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-surface transition hover:brightness-110"
+      >
+        Consultar novedades
+        <app-icon name="arrow-right" [size]="16" />
+      </a>
+    </div>
+  </div>
+</section>
