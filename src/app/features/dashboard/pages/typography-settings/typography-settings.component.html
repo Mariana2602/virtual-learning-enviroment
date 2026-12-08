@@ -1,0 +1,435 @@
+<section class="space-y-6 lg:space-y-8">
+  <header class="flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-accent">
+        Sistema de diseño
+      </p>
+      <h1
+        class="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
+      >
+        Configuración de tipografías
+      </h1>
+      <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+        Carga una fuente, ajusta tamaños y guarda combinaciones.
+      </p>
+    </div>
+    <div class="flex shrink-0 flex-wrap items-center gap-2">
+      <button
+        type="button"
+        class="inline-flex items-center gap-2 rounded-xl border border-muted/20 px-3 py-2 text-xs font-semibold text-muted transition-colors hover:border-accent/40 hover:bg-surface-raised/40 hover:text-foreground"
+        (click)="requestReset()"
+      >
+        <app-icon name="rotate-ccw" [size]="15" />
+        Restablecer
+      </button>
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-accent"
+      >
+        <app-icon name="type" [size]="14" />
+        {{ total() }} configuraciones
+      </span>
+    </div>
+  </header>
+
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="glass relative overflow-hidden rounded-3xl p-5 sm:p-6">
+      <span
+        class="absolute -right-12 -top-12 size-40 rounded-full bg-accent/10 blur-3xl"
+        aria-hidden="true"
+      ></span>
+      <div class="relative space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-muted">
+              01 · Configuración
+            </p>
+            <h2 class="mt-1 font-display text-lg font-semibold text-foreground">
+              Define tu combinación
+            </h2>
+            <p class="mt-1 text-sm leading-relaxed text-muted">
+              Elige la familia, ajusta la escala y aplicá los cambios.
+            </p>
+          </div>
+          <span
+            class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 font-mono text-xs font-semibold text-accent"
+          >
+            01
+          </span>
+        </div>
+
+        <div>
+          <label
+            class="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-muted/25 bg-surface/30 px-3 py-2.5 transition-colors hover:border-accent/40 hover:bg-surface-raised/30"
+          >
+            <input
+              type="file"
+              class="sr-only"
+              accept=".ttf,.otf,.woff,.woff2"
+              [disabled]="uploading()"
+              (change)="onUpload($event)"
+            />
+            <span
+              class="flex size-8 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent"
+            >
+              <app-icon name="upload" [size]="16" />
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-xs font-semibold text-foreground">
+                {{ uploading() ? 'Cargando fuente…' : 'Subir fuente' }}
+              </span>
+              <span class="mt-0.5 block text-[0.62rem] text-muted">
+                .ttf · .otf · .woff · .woff2
+              </span>
+            </span>
+          </label>
+
+          @if (uploadError() || persistenceError()) {
+            <p class="mt-2 inline-flex items-center gap-1.5 text-[0.72rem] font-medium text-accent">
+              <app-icon name="alert" [size]="14" />
+              {{ uploadError() ?? persistenceError() }}
+            </p>
+          }
+        </div>
+
+        <label class="block">
+          <span
+            class="mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted"
+          >
+            Fuente activa
+          </span>
+          <select
+            class="w-full rounded-xl border border-muted/20 bg-surface px-3 py-2.5 text-sm font-medium text-foreground outline-none transition-colors focus:border-accent/50"
+            (change)="onFamilyChange($event)"
+          >
+            @for (option of fontOptions(); track option.family) {
+              <option [value]="option.family" [selected]="option.family === draftFamily()">
+                {{ option.label }}
+              </option>
+            }
+          </select>
+        </label>
+
+        <div class="grid gap-3 sm:grid-cols-3">
+          <label class="block">
+            <span
+              class="mb-1.5 flex items-center justify-between gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted"
+            >
+              <span>tt · Título</span>
+              <span
+                class="rounded-full border border-muted/15 px-2 py-0.5 font-mono text-[0.62rem] font-medium normal-case text-foreground"
+              >
+                {{ draftTitle() }}px
+              </span>
+            </span>
+            <input
+              type="number"
+              min="8"
+              max="120"
+              inputmode="numeric"
+              [value]="draftTitle()"
+              (input)="onSizeInput('title', $event)"
+              (blur)="onSizeBlur('title')"
+              class="w-full rounded-xl border border-muted/20 bg-surface px-3 py-2.5 font-mono text-sm text-foreground outline-none transition-colors focus:border-accent/50"
+            />
+          </label>
+
+          <label class="block">
+            <span
+              class="mb-1.5 flex items-center justify-between gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted"
+            >
+              <span>ts · Subtítulo</span>
+              <span
+                class="rounded-full border border-muted/15 px-2 py-0.5 font-mono text-[0.62rem] font-medium normal-case text-foreground"
+              >
+                {{ draftSubtitle() }}px
+              </span>
+            </span>
+            <input
+              type="number"
+              min="8"
+              max="120"
+              inputmode="numeric"
+              [value]="draftSubtitle()"
+              (input)="onSizeInput('subtitle', $event)"
+              (blur)="onSizeBlur('subtitle')"
+              class="w-full rounded-xl border border-muted/20 bg-surface px-3 py-2.5 font-mono text-sm text-foreground outline-none transition-colors focus:border-accent/50"
+            />
+          </label>
+
+          <label class="block">
+            <span
+              class="mb-1.5 flex items-center justify-between gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted"
+            >
+              <span>tp · Párrafo</span>
+              <span
+                class="rounded-full border border-muted/15 px-2 py-0.5 font-mono text-[0.62rem] font-medium normal-case text-foreground"
+              >
+                {{ draftBody() }}px
+              </span>
+            </span>
+            <input
+              type="number"
+              min="8"
+              max="120"
+              inputmode="numeric"
+              [value]="draftBody()"
+              (input)="onSizeInput('body', $event)"
+              (blur)="onSizeBlur('body')"
+              class="w-full rounded-xl border border-muted/20 bg-surface px-3 py-2.5 font-mono text-sm text-foreground outline-none transition-colors focus:border-accent/50"
+            />
+          </label>
+        </div>
+
+        <button
+          type="button"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-surface transition-colors hover:bg-accent/90"
+          (click)="requestApply()"
+        >
+          Aplicar cambios
+          <app-icon name="arrow-right" [size]="16" />
+        </button>
+      </div>
+    </article>
+
+    <article class="glass relative overflow-hidden rounded-3xl p-5 sm:p-6">
+      <span
+        class="absolute -right-12 -top-12 size-40 rounded-full bg-muted/10 blur-3xl"
+        aria-hidden="true"
+      ></span>
+      <div class="relative space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-muted">
+              02 · Vista previa
+            </p>
+            <h2 class="mt-1 font-display text-lg font-semibold text-foreground">
+              Así se ve tu selección
+            </h2>
+            <p class="mt-1 text-sm leading-relaxed text-muted">
+              La muestra se actualiza en tiempo real.
+            </p>
+          </div>
+          <span
+            class="flex size-9 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 font-mono text-xs font-semibold text-accent"
+          >
+            02
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span
+            class="rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-[0.66rem] font-semibold text-accent"
+          >
+            {{ selectedFontLabel() }}
+          </span>
+          <span
+            class="rounded-full border border-muted/15 px-3 py-1 font-mono text-[0.62rem] text-muted"
+          >
+            tt · {{ draftTitle() }}px
+          </span>
+          <span
+            class="rounded-full border border-muted/15 px-3 py-1 font-mono text-[0.62rem] text-muted"
+          >
+            ts · {{ draftSubtitle() }}px
+          </span>
+          <span
+            class="rounded-full border border-muted/15 px-3 py-1 font-mono text-[0.62rem] text-muted"
+          >
+            tp · {{ draftBody() }}px
+          </span>
+        </div>
+
+        <div class="rounded-2xl border border-muted/15 bg-surface/35 p-5">
+          <p
+            class="font-semibold leading-tight text-foreground"
+            [style.font-family]="draftFamily()"
+            [style.font-size.px]="draftTitle()"
+          >
+            Título de ejemplo
+          </p>
+          <p
+            class="mt-3 font-medium text-muted"
+            [style.font-family]="draftFamily()"
+            [style.font-size.px]="draftSubtitle()"
+          >
+            Subtítulo de apoyo
+          </p>
+          <p
+            class="mt-3 leading-relaxed text-muted"
+            [style.font-family]="draftFamily()"
+            [style.font-size.px]="draftBody()"
+          >
+            Un párrafo de muestra para comprobar cómo se lee el contenido con la familia y el tamaño
+            elegidos.
+          </p>
+          <p
+            class="mt-4 border-t border-muted/10 pt-4 text-muted"
+            [style.font-family]="draftFamily()"
+            [style.font-size.px]="draftBody()"
+          >
+            Aa Bb Cc · 0123456789
+          </p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <section class="space-y-4">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 class="font-display text-xl font-semibold tracking-tight text-foreground">
+          Configuraciones guardadas
+        </h2>
+        <p class="mt-1 text-sm text-muted">Selecciona, edita o elimina tus combinaciones.</p>
+      </div>
+      <span
+        class="rounded-full border border-muted/15 px-2.5 py-1 font-mono text-[0.62rem] text-muted"
+      >
+        {{ total() }}
+      </span>
+    </div>
+
+    <div class="glass overflow-hidden rounded-3xl">
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr
+              class="border-b border-muted/15 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted"
+            >
+              <th class="px-3 py-2.5 font-semibold">Tipografía</th>
+              <th class="px-2 py-2.5 font-semibold">
+                tt<span class="hidden sm:inline"> Título</span>
+              </th>
+              <th class="px-2 py-2.5 font-semibold">
+                ts<span class="hidden sm:inline"> Subtítulo</span>
+              </th>
+              <th class="px-2 py-2.5 font-semibold">
+                tp<span class="hidden sm:inline"> Párrafo</span>
+              </th>
+              <th class="px-3 py-2.5 text-right font-semibold">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (preset of pagedPresets(); track preset.id) {
+              <tr
+                class="border-b border-muted/10 last:border-0"
+                [class.bg-accent/10]="preset.id === activeId()"
+                [class.border-accent/30]="preset.id === activeId()"
+              >
+                <td class="px-3 py-3">
+                  <span class="flex min-w-0 flex-col">
+                    <span class="max-w-[12rem] truncate text-sm font-semibold text-foreground">
+                      {{ preset.name }}
+                    </span>
+                    <span class="mt-0.5 flex items-center gap-1.5">
+                      @if (preset.isDefault) {
+                        <span
+                          class="shrink-0 rounded-full border border-accent/25 bg-accent/10 px-2 py-0.5 text-[0.58rem] font-semibold uppercase tracking-[0.12em] text-accent"
+                        >
+                          Predeterminada
+                        </span>
+                      }
+                      <span
+                        class="hidden max-w-[10rem] truncate font-mono text-[0.62rem] text-muted sm:block"
+                      >
+                        {{ preset.fontFamily }}
+                      </span>
+                    </span>
+                  </span>
+                </td>
+                <td class="whitespace-nowrap px-2 py-3 font-mono text-xs text-muted">
+                  {{ preset.titleSize }}px
+                </td>
+                <td class="whitespace-nowrap px-2 py-3 font-mono text-xs text-muted">
+                  {{ preset.subtitleSize }}px
+                </td>
+                <td class="whitespace-nowrap px-2 py-3 font-mono text-xs text-muted">
+                  {{ preset.bodySize }}px
+                </td>
+                <td class="px-3 py-3">
+                  <div class="flex items-center justify-end gap-1">
+                    <button
+                      type="button"
+                      class="inline-flex size-8 items-center justify-center rounded-lg border border-muted/15 text-muted transition-colors hover:border-accent/40 hover:bg-accent/10 hover:text-accent disabled:cursor-default disabled:border-accent/30 disabled:bg-accent/10 disabled:text-accent"
+                      [disabled]="preset.id === activeId()"
+                      aria-label="Seleccionar tipografía"
+                      title="Seleccionar"
+                      (click)="selectPreset(preset)"
+                    >
+                      <app-icon name="check" [size]="14" />
+                    </button>
+                    <button
+                      type="button"
+                      class="inline-flex size-8 items-center justify-center rounded-lg border border-muted/15 text-muted transition-colors hover:border-accent/40 hover:bg-surface-raised/40 hover:text-foreground"
+                      aria-label="Editar tipografía"
+                      title="Editar"
+                      (click)="requestEdit(preset)"
+                    >
+                      <app-icon name="pencil" [size]="14" />
+                    </button>
+                    @if (!preset.isDefault) {
+                      <button
+                        type="button"
+                        class="inline-flex size-8 items-center justify-center rounded-lg border border-muted/15 text-muted transition-colors hover:border-accent/40 hover:bg-accent/10 hover:text-accent"
+                        aria-label="Eliminar tipografía"
+                        title="Eliminar"
+                        (click)="requestDelete(preset)"
+                      >
+                        <app-icon name="trash" [size]="14" />
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (totalPages() > 1) {
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 border-t border-muted/10 px-3 py-2.5"
+        >
+          <p class="text-[0.68rem] text-muted">
+            Mostrando {{ pageStart() }}–{{ pageEnd() }} de {{ total() }}
+          </p>
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              class="inline-flex size-8 items-center justify-center rounded-lg border border-muted/15 text-muted transition-colors hover:border-accent/40 hover:bg-surface-raised/40 hover:text-foreground disabled:cursor-default disabled:opacity-40"
+              [disabled]="page() === 1"
+              aria-label="Página anterior"
+              title="Anterior"
+              (click)="goToPage(page() - 1)"
+            >
+              <app-icon name="arrow-right" [size]="14" class="rotate-180" />
+            </button>
+            <span class="px-1 font-mono text-[0.66rem] text-muted">
+              {{ page() }} / {{ totalPages() }}
+            </span>
+            <button
+              type="button"
+              class="inline-flex size-8 items-center justify-center rounded-lg border border-muted/15 text-muted transition-colors hover:border-accent/40 hover:bg-surface-raised/40 hover:text-foreground disabled:cursor-default disabled:opacity-40"
+              [disabled]="page() === totalPages()"
+              aria-label="Página siguiente"
+              title="Siguiente"
+              (click)="goToPage(page() + 1)"
+            >
+              <app-icon name="arrow-right" [size]="14" />
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <app-confirm-dialog
+    [open]="confirmOpen()"
+    [title]="confirmTitle()"
+    [message]="confirmMessage()"
+    [confirmLabel]="confirmLabel()"
+    cancelLabel="Cancelar"
+    (confirmed)="confirmAction()"
+    (cancelled)="cancelAction()"
+  />
+</section>

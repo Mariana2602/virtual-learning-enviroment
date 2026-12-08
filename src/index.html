@@ -24,6 +24,30 @@
         }
       })();
     </script>
+    <script>
+      (function () {
+        try {
+          var presetsRaw = localStorage.getItem('sistemas-programas.typography.presets');
+          var activeRaw = localStorage.getItem('sistemas-programas.typography.active');
+          if (!presetsRaw || !activeRaw) return;
+          var presets = JSON.parse(presetsRaw);
+          if (!Array.isArray(presets)) return;
+          var preset = presets.filter(function (item) {
+            return item && item.id === activeRaw;
+          })[0];
+          if (!preset) return;
+          var root = document.documentElement;
+          root.style.setProperty('--app-font-family', preset.fontFamily);
+          root.style.setProperty('--font-sans', preset.fontFamily);
+          root.style.setProperty('--font-display', preset.fontFamily);
+          root.style.setProperty('--app-font-size-title', preset.titleSize + 'px');
+          root.style.setProperty('--app-font-size-subtitle', preset.subtitleSize + 'px');
+          root.style.setProperty('--app-font-size-body', preset.bodySize + 'px');
+        } catch (error) {
+          void error;
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

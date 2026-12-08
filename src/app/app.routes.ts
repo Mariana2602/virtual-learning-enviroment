@@ -26,8 +26,8 @@ export const routes: Routes = [
         path: 'tipografia',
         title: 'Tipografía | Sistemas de Programas',
         loadComponent: () =>
-          import('./features/dashboard/pages/typography-page/typography-page').then(
-            (module) => module.TypographyPage,
+          import('./features/dashboard/pages/typography-settings/typography-settings.component').then(
+            (module) => module.TypographySettingsComponent,
           ),
       },
       {
